@@ -1,1 +1,387 @@
-/* You can add global styles to this file, and also import other style files */
+@import "primeflex/primeflex.scss";
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap');
+
+html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+    font-family: 'Roboto', -apple-system, sans-serif;
+    scroll-behavior: smooth;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    font-size: 14px;
+}
+
+/* ── Theme Variables ── */
+body.dark-mode {
+    background-color: #121519;
+    color: #ffffff;
+    --topbar-bg: #1e252d;
+    --sidebar-bg: #1e252d;
+    --card-bg: #1f2730;
+    --banner-bg: #13171c;
+    --text-main: #ffffff;
+    --text-muted: #8b9bb2;
+    --text-primary: #8AB4F8;
+    --border-color: #2b3541;
+    --primary-color: #8AB4F8;
+    --app-bg: #121519;
+    --input-bg: #111418;
+    --input-border: #242d38;
+    --input-placeholder: #a4b2c1;
+    --input-text: #ffffff;
+}
+
+body.light-mode {
+    background-color: #f3f5f7;
+    color: #1f252b;
+    --topbar-bg: #ffffff;
+    --sidebar-bg: #ffffff;
+    --card-bg: #ffffff;
+    --banner-bg: #e1e4e8;
+    --text-main: #1f252b;
+    --text-muted: #576370;
+    --text-primary: #0053a6;
+    --border-color: #dbdfe3;
+    --primary-color: #0053a6;
+    --app-bg: #f3f5f7;
+    --input-bg: #ffffff;
+    --input-border: #cbd5e1;
+    --input-placeholder: #64748b;
+    --input-text: #1e293b;
+}
+
+/* ── Compact Sizes for Buttons/Inputs/Dropdowns ── */
+.p-button {
+    border-radius: 4px !important;
+    font-size: 0.8rem !important;
+    padding: 0.4rem 0.85rem !important;
+}
+.p-button.p-button-lg {
+    font-size: 0.85rem !important;
+    padding: 0.55rem 1.25rem !important;
+}
+.p-button.p-button-sm {
+    font-size: 0.7rem !important;
+    padding: 0.3rem 0.6rem !important;
+}
+.p-inputtext {
+    border-radius: 4px !important;
+    font-size: 0.8rem !important;
+    padding: 0.4rem 0.65rem !important;
+}
+.p-dropdown {
+    border-radius: 4px !important;
+    font-size: 0.8rem !important;
+}
+.p-dropdown .p-dropdown-label {
+    padding: 0.4rem 0.65rem !important;
+    font-size: 0.8rem !important;
+}
+.p-dropdown .p-dropdown-trigger {
+    width: 2rem !important;
+}
+.p-selectbutton .p-button {
+    border-radius: 4px !important;
+    font-size: 0.75rem !important;
+    padding: 0.35rem 0.7rem !important;
+}
+
+/* ── Layout: Top Bar ── */
+.layout-wrapper {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    background-color: var(--app-bg);
+}
+
+.layout-topbar {
+    height: 42px;
+    background-color: var(--topbar-bg);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 0.5rem 0 0;
+    border-bottom: 1px solid var(--border-color);
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 999;
+}
+
+.topbar-left {
+    display: flex;
+    align-items: center;
+    height: 100%;
+}
+
+.menu-button {
+    background: #0ea5e9;
+    border: none;
+    color: white;
+    font-size: 1.1rem;
+    cursor: pointer;
+    width: 42px;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0;
+    transition: background-color 0.2s;
+}
+.menu-button:hover {
+    background-color: #0284c7;
+}
+
+.logo-text {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--text-main);
+    margin-left: 0.75rem;
+    white-space: nowrap;
+}
+
+.topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 0.15rem;
+    height: 100%;
+}
+
+.action-button {
+    background: transparent;
+    border: none;
+    color: var(--text-main);
+    font-size: 1rem;
+    cursor: pointer;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+    transition: background-color 0.2s;
+}
+.action-button:hover {
+    background-color: rgba(139, 155, 178, 0.2);
+}
+
+/* ── Layout: Left Sidebar ── */
+.layout-sidebar {
+    width: 42px;
+    background-color: var(--sidebar-bg);
+    position: fixed;
+    top: 42px;
+    left: -42px;
+    bottom: 0;
+    border-right: 1px solid var(--border-color);
+    z-index: 998;
+    transition: left 0.25s ease;
+}
+
+@media screen and (min-width: 992px) {
+    .layout-sidebar {
+        left: 0;
+    }
+}
+
+.layout-wrapper.layout-sidebar-active .layout-sidebar {
+    left: 0;
+}
+
+.sidebar-overlay {
+    position: fixed;
+    top: 42px;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.35);
+    z-index: 997;
+}
+@media screen and (min-width: 992px) {
+    .sidebar-overlay {
+        display: none;
+    }
+}
+
+.layout-menu {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 0.4rem;
+}
+
+.layout-menu li {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    margin-bottom: 0.35rem;
+}
+
+.layout-menu a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    font-size: 0.9rem;
+    color: #0ea5e9;
+    background-color: rgba(14, 165, 233, 0.1);
+    text-decoration: none;
+    border-radius: 4px;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.layout-menu a:hover, .layout-menu a.active-route {
+    background-color: #0ea5e9;
+    color: white;
+}
+
+/* ── Layout: Main Content Area ── */
+.layout-main-container {
+    margin-top: 42px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding-left: 0;
+    transition: padding-left 0.25s ease;
+}
+@media screen and (min-width: 992px) {
+    .layout-main-container {
+        padding-left: 42px;
+    }
+}
+
+.layout-main {
+    flex: 1;
+    padding: 0;
+}
+
+.layout-footer {
+    padding: 0.6rem 1.5rem;
+    font-size: 0.6rem;
+    color: var(--text-muted);
+    border-top: 1px solid var(--border-color);
+    background-color: var(--topbar-bg);
+}
+
+/* ── Page Entry Animation ── */
+@keyframes pageSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.page-animate {
+    animation: pageSlideIn 0.4s ease-out;
+}
+
+/* ── Hero Welcome Animation ── */
+@keyframes fadeSlideUp {
+    from {
+        opacity: 0;
+        transform: translateY(24px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeSlideRight {
+    from {
+        opacity: 0;
+        transform: translateX(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.hero-text-animate {
+    animation: fadeSlideUp 0.7s ease-out both;
+}
+
+.hero-image-animate {
+    animation: fadeSlideRight 0.8s 0.2s ease-out both;
+}
+
+/* ── Profile Sidebar Overrides ── */
+.custom-sidebar.p-sidebar-right {
+    background-color: var(--card-bg);
+    border-left: 1px solid var(--border-color);
+    color: var(--text-main);
+}
+.custom-sidebar .p-sidebar-header {
+    background-color: var(--topbar-bg);
+    border-bottom: 1px solid var(--border-color);
+    padding: 0.75rem 1rem;
+}
+.theme-toggle .p-button {
+    background-color: var(--app-bg);
+    border: 1px solid var(--border-color);
+    color: var(--text-muted);
+}
+.theme-toggle .p-button.p-highlight {
+    background-color: var(--topbar-bg) !important;
+    color: var(--text-main) !important;
+    border-color: var(--text-main) !important;
+    font-weight: bold;
+}
+
+/* ── Input/Dropdown Theme Overrides ── */
+.p-inputtext, .p-dropdown {
+    background-color: var(--input-bg) !important;
+    border: 1px solid var(--input-border) !important;
+    color: var(--input-text) !important;
+    box-shadow: none !important;
+}
+.p-inputtext:enabled:hover, .p-dropdown:not(.p-disabled):hover {
+    border-color: #0ea5e9 !important;
+}
+.p-inputtext:enabled:focus, .p-dropdown:not(.p-disabled).p-focus {
+    border-color: #0ea5e9 !important;
+    box-shadow: 0 0 0 1px rgba(14, 165, 233, 0.3) !important;
+}
+.p-inputtext::placeholder, .p-dropdown .p-dropdown-label.p-placeholder {
+    color: var(--input-placeholder) !important;
+}
+.p-dropdown-panel {
+    background-color: var(--card-bg) !important;
+    border: 1px solid var(--border-color) !important;
+}
+.p-dropdown-panel .p-dropdown-items .p-dropdown-item {
+    color: var(--text-main) !important;
+    font-size: 0.8rem !important;
+    padding: 0.45rem 0.75rem !important;
+}
+.p-dropdown-panel .p-dropdown-items .p-dropdown-item:not(.p-highlight):not(.p-disabled):hover {
+    background-color: var(--topbar-bg) !important;
+    color: var(--text-main) !important;
+}
+.p-dropdown-panel .p-dropdown-items .p-dropdown-item.p-highlight {
+    background-color: rgba(14, 165, 233, 0.15) !important;
+    color: #0ea5e9 !important;
+}
+.p-iconfield > i {
+    color: var(--input-placeholder) !important;
+}
+.p-inputicon {
+    color: var(--input-placeholder) !important;
+}
+
+/* ── Container helper ── */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1rem;
+}

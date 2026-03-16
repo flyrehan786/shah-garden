@@ -1,0 +1,13 @@
+<header class="fixed top-0 left-0 w-full z-5 glass transition-duration-300">
+    <div class="container py-3 flex align-items-center justify-content-between">
+        <a routerLink="/" class="text-2xl font-bold text-color no-underline flex align-items-center w-6 md:w-auto">
+            <i class="pi pi-compass text-green-600 mr-2 text-3xl"></i>
+            Swat Botanica<span class="text-green-500">AI</span>
+        </a>
+        <p-menubar [model]="items" styleClass="w-full justify-content-end p-0 border-none bg-transparent">
+            <ng-template pTemplate="end">
+                <button pButton [icon]="isDark ? 'pi pi-sun' : 'pi pi-moon'" class="p-button-rounded p-button-text ml-2 text-color" (click)="toggleTheme()"></button>
+            </ng-template>
+        </p-menubar>
+    </div>
+</header>

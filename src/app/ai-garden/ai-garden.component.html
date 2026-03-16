@@ -1,0 +1,57 @@
+<div class="surface-ground min-h-screen py-8">
+    <div class="container text-center mb-6">
+        <h1 class="text-5xl font-bold text-color mb-3 pt-5 block"><span class="text-gradient">AI Garden</span> Architect</h1>
+        <p class="text-xl text-color-secondary">Tell us your conditions, and our AI will recommend your perfect plants.</p>
+    </div>
+
+    <div class="container max-w-40rem relative">
+        <div class="absolute w-full h-full bg-green-500 blur-72 opacity-10 filter" style="top: 0; left: 0; z-index: 0; pointer-events: none;"></div>
+        <div class="surface-card shadow-3 p-5 mb-5 relative z-1" *ngIf="!showResults">
+            <h3 class="text-2xl font-bold mb-4 border-bottom-1 surface-border pb-3 flex align-items-center text-color">
+                <i class="pi pi-sliders-h mr-3 text-green-500"></i>Your Preferences
+            </h3>
+            
+            <div class="mb-5">
+                <label class="block text-color font-bold mb-2">Lighting Condition</label>
+                <p-dropdown [options]="lightOptions" [(ngModel)]="selectedLight" placeholder="Select light level" styleClass="w-full p-inputtext-lg"></p-dropdown>
+            </div>
+
+            <div class="mb-5">
+                <label class="block text-color font-bold mb-2">Maintenance Level</label>
+                <p-selectButton [options]="maintenanceLevels" [(ngModel)]="selectedMaintenance" optionLabel="label" optionValue="value" styleClass="w-full"></p-selectButton>
+            </div>
+
+            <div class="mb-6">
+                <label class="block text-color font-bold mb-2">Approximate Budget ($)</label>
+                <input type="text" pInputText [(ngModel)]="budget" class="w-full p-inputtext-lg block" placeholder="e.g. 50">
+            </div>
+
+            <button pButton type="button" [label]="isAnalyzing ? 'Analyzing Environment...' : 'Discover Perfect Match'" [icon]="isAnalyzing ? 'pi pi-spin pi-spinner' : 'pi pi-sparkles'" class="w-full p-button-lg p-button-success shadow-2" [disabled]="isAnalyzing" (click)="analyze()"></button>
+        </div>
+
+        <div class="surface-card shadow-3 p-5 text-center relative z-1 fadein animation-duration-500" *ngIf="showResults">
+             <i class="pi pi-check-circle text-green-500 text-6xl mb-3"></i>
+             <h3 class="text-2xl font-bold mb-2 text-color">Analysis Complete!</h3>
+             <p class="text-color-secondary mb-5 text-lg">Based on your preferences, we strongly recommend these perfect companions.</p>
+             <div class="flex flex-column gap-3 text-left">
+                  <div class="border-1 surface-border p-3 flex align-items-center surface-ground hover:surface-hover transition-colors cursor-pointer">
+                      <img src="assets/plant_catalog.png" class="w-5rem h-5rem mr-3 shadow-1 object-cover">
+                      <div class="flex-grow-1">
+                          <h4 class="m-0 text-xl text-color mb-1">Snake Plant (Sansevieria)</h4>
+                          <span class="text-sm bg-green-100 text-green-700 px-2 py-1 font-bold flex align-items-center w-max"><i class="pi pi-star-fill text-yellow-500 mr-1 text-xs"></i>99% Match</span>
+                      </div>
+                      <button pButton icon="pi pi-shopping-cart" class="p-button-rounded p-button-success p-button-outlined border-circle"></button>
+                  </div>
+                  <div class="border-1 surface-border p-3 flex align-items-center surface-ground hover:surface-hover transition-colors cursor-pointer">
+                      <img src="assets/plant_catalog.png" class="w-5rem h-5rem mr-3 shadow-1 object-cover">
+                      <div class="flex-grow-1">
+                          <h4 class="m-0 text-xl text-color mb-1">ZZ Plant (Zamioculcas)</h4>
+                          <span class="text-sm bg-green-100 text-green-700 px-2 py-1 font-bold flex align-items-center w-max"><i class="pi pi-star-fill text-yellow-500 mr-1 text-xs"></i>95% Match</span>
+                      </div>
+                      <button pButton icon="pi pi-shopping-cart" class="p-button-rounded p-button-success p-button-outlined border-circle"></button>
+                  </div>
+             </div>
+             <button pButton type="button" label="Start Over" icon="pi pi-refresh" class="p-button-text p-button-secondary mt-5 w-full text-color" (click)="showResults = false"></button>
+        </div>
+    </div>
+</div>

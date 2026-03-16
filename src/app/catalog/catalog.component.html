@@ -1,0 +1,91 @@
+<div class="surface-ground min-h-screen">
+    <!-- Page Header Bar -->
+    <div class="px-3 py-2" style="background-color: var(--topbar-bg); border-bottom: 1px solid var(--border-color);">
+        <h2 class="m-0 font-bold text-base" style="color: var(--text-main);">Marketplace</h2>
+    </div>
+    
+    <div class="px-3 py-3">
+        <!-- Sub-header -->
+        <div class="font-bold text-xs mb-2" style="color: var(--text-main);">PLANTS</div>
+        
+        <!-- Filters Row -->
+        <div class="flex flex-wrap align-items-center justify-content-between mb-3 gap-2">
+            <div class="text-xs" style="color: var(--text-primary);">Total: {{plants.length}} plants</div>
+            <div class="flex align-items-center gap-2">
+                <p-dropdown 
+                    [options]="tagOptions" 
+                    [(ngModel)]="selectedTag" 
+                    placeholder="Tags"
+                    [showClear]="true"
+                    (onChange)="onTagChange()"
+                    styleClass="w-8rem">
+                </p-dropdown>
+                <p-dropdown 
+                    [options]="sortOptions" 
+                    [(ngModel)]="selectedSort" 
+                    placeholder="Sort"
+                    [showClear]="true"
+                    (onChange)="onSortChange()"
+                    styleClass="w-9rem">
+                </p-dropdown>
+                <p-iconField iconPosition="right">
+                    <p-inputIcon styleClass="pi pi-search"></p-inputIcon>
+                    <input type="text" pInputText placeholder="Type a name to search" [(ngModel)]="searchQuery" (input)="onSearch()" style="width: 190px;" />
+                </p-iconField>
+            </div>
+        </div>
+
+        <!-- Plant Cards -->
+        <div class="flex flex-column gap-3">
+            <div *ngFor="let plant of plants" class="plant-card border-1 overflow-hidden" style="background-color: var(--card-bg); border-color: var(--border-color); border-radius: 5px;">
+                <div class="flex flex-column lg:flex-row">
+                    <!-- Left: Image -->
+                    <div class="lg:w-2 w-full" style="min-height: 140px;">
+                        <img [src]="plant.image" [alt]="plant.name" class="w-full h-full block" style="object-fit: cover; min-height: 140px; max-height: 180px;">
+                    </div>
+                    
+                    <!-- Center: Info -->
+                    <div class="flex-1 p-3">
+                        <div class="flex flex-wrap align-items-center gap-2 mb-2">
+                            <h3 class="m-0 font-bold text-base" style="color: var(--text-main);">{{plant.name}}</h3>
+                            <div class="flex gap-2">
+                                <button pButton label="View Details" class="p-button-outlined p-button-sm" style="border-color: var(--border-color); color: var(--text-main);"></button>
+                                <button pButton label="Add to Cart" icon="pi pi-shopping-cart" class="p-button-sm" style="background-color: #0ea5e9; border: none; color: white;"></button>
+                            </div>
+                        </div>
+                        <div class="flex align-items-center gap-3 mb-2 text-xs" style="color: var(--text-muted);">
+                            <span>Contributed by: <strong style="color: var(--text-main);">{{plant.contributor}}</strong></span>
+                            <span>Added: <strong style="color: var(--text-main);">{{plant.date}}</strong></span>
+                            <span>Price: <strong style="color: var(--text-main);">${{plant.price}}</strong></span>
+                        </div>
+                        <p class="m-0 mb-2 text-xs line-height-3" style="color: var(--text-muted);">{{plant.description}}</p>
+                        <div class="flex align-items-center gap-1 flex-wrap">
+                            <span class="text-xs mr-1" style="color: var(--text-muted);">Tags:</span>
+                            <span *ngFor="let tag of plant.tags" class="text-xs font-semibold px-2 py-1 border-1" style="border-color: var(--border-color); color: var(--text-main); border-radius: 3px; background-color: var(--topbar-bg); font-size: 0.65rem;">
+                                {{tag | uppercase}}
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Right: Features -->
+                    <div class="p-3 border-left-1 lg:w-2" style="border-color: var(--border-color); min-width: 150px;">
+                        <div class="font-bold text-xs mb-2" style="color: var(--text-muted); letter-spacing: 0.5px;">PLANT FEATURES</div>
+                        <div class="flex flex-column gap-2">
+                            <div *ngFor="let feature of plant.features" class="flex align-items-center gap-2">
+                                <span class="border-circle inline-block" style="background-color: var(--text-main); min-width: 0.5rem; min-height: 0.5rem; width: 0.5rem; height: 0.5rem;"></span>
+                                <span class="text-xs" style="color: var(--text-main);">{{feature}}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Empty State -->
+        <div *ngIf="plants.length === 0" class="text-center py-6">
+            <i class="pi pi-search text-4xl mb-2 block" style="color: var(--text-muted);"></i>
+            <p class="text-sm mb-2" style="color: var(--text-muted);">No plants found matching your criteria.</p>
+            <button pButton label="Clear Filters" class="p-button-outlined p-button-sm" (click)="selectedTag = null; selectedSort = null; searchQuery = ''; applyFilters();" style="border-color: var(--border-color); color: var(--text-main);"></button>
+        </div>
+    </div>
+</div>
